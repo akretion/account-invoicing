@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_cancel_invoice" model="res.groups">
+        <field name="name">Cancel Invoices</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting" />
+    </record>
+
+    <data noupdate="1">
+        <!-- Accounting managers keep the ability to cancel invoices by default -->
+        <record id="account.group_account_manager" model="res.groups">
+            <field
+                name="implied_ids"
+                eval="[(4, ref('account_move_cancel_security.group_cancel_invoice'))]"
+            />
+        </record>
+    </data>
+</odoo>

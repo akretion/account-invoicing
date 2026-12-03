@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.cancel.security</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <!-- The two core buttons are told apart by their label, which is a
+                 translated attribute and therefore forbidden as an inheritance
+                 selector: "Cancel Entry" comes first, the invoice/refund
+                 "Cancel" one is second.
+                 For invoices and refunds, that standard Cancel button is
+                 replaced by a copy only visible to the dedicated group, so
+                 that other move types (journal entries, receipts...) keep
+                 their usual behaviour. -->
+            <xpath expr="(//button[@name='button_cancel'])[2]" position="attributes">
+                <attribute
+                    name="invisible"
+                    add="move_type in ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath expr="(//button[@name='button_cancel'])[2]" position="after">
+                <button
+                    name="button_cancel"
+                    string="Cancel"
+                    type="object"
+                    groups="account_move_cancel_security.group_cancel_invoice"
+                    data-hotkey="x"
+                    invisible="not id or state != 'draft' or move_type not in ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
