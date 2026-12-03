@@ -1,0 +1,26 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_move_reset_to_draft_security
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-04 14:55+0000\n"
+"Last-Translator: Akretion\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: account_move_reset_to_draft_security
+#: model:ir.model,name:account_move_reset_to_draft_security.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: account_move_reset_to_draft_security
+#: model:res.groups,name:account_move_reset_to_draft_security.group_reset_to_draft
+msgid "Reset to Draft"
+msgstr "Remettre en brouillon"
