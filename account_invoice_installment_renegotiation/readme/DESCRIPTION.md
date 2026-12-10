@@ -1,16 +1,23 @@
-This module allows renegotiating payment installments on posted invoices
-without having to reset them to draft.
+This module allows renegotiating the payment installments of a posted
+invoice without having to reset it to draft.
 
-In Brazilian fiscal scenarios, it's common to need to adjust payment due
-dates and amounts after an invoice (NFe) has been validated. This module
-provides a wizard to modify the payment terms while keeping the fiscal
-document unchanged.
+Once an invoice is posted, its payment terms are frozen: the only way to
+change a due date is to reset the invoice to draft, which renumbers it and
+breaks the audit trail. This module adds a wizard to renegotiate the
+installments in place, from the invoice form view.
 
 Features:
 
-  - Renegotiate payment installments on posted invoices
-  - Modify due dates and amounts while keeping the total unchanged
-  - Re-generate all installments from the payment term if needed
-  - Edit the payment mode on installments (supports heterogenous payment modes)
-  - Automatically logs changes in the invoice's chatter
-  - Does not affect the fiscal document (NFe)
+  - Change the due dates of the installments of a posted invoice
+  - Change their amounts, or the number of installments, while keeping the
+    invoice total unchanged
+  - Re-generate all the installments from a payment term
+  - Log the previous and the new installments in the invoice's chatter
+
+Origin
+------
+
+Extracted from `l10n_br_account_renegotiation
+<https://github.com/OCA/l10n-brazil/tree/18.0/l10n_br_account_renegotiation>`_,
+which keeps the Brazilian specificities (payment modes and bank payment
+order life cycle) on top of this generic module.

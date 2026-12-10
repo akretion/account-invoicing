@@ -97,16 +97,12 @@ class AccountMove(models.Model):
         currency = self.currency_id
 
         def format_line(line_data):
-            base = Markup("%(date)s: %(amount)s") % {
+            return Markup("%(date)s: %(amount)s") % {
                 "date": format_date(self.env, line_data["date_maturity"]),
                 "amount": format_amount(
                     self.env, abs(line_data["amount_currency"]), currency
                 ),
             }
-            # Append payment mode to the log if available
-            if line_data.get("payment_mode"):
-                base += Markup(" (%s)") % line_data["payment_mode"]
-            return base
 
         old_summary = Markup("<br/>").join(format_line(line) for line in old_lines_data)
         new_summary = Markup("<br/>").join(format_line(line) for line in new_lines_data)

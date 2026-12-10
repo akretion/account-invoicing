@@ -31,10 +31,6 @@
                             <list editable="bottom">
                                 <field name="date_maturity" />
                                 <field name="amount" />
-                                <field
-                                    name="payment_mode_id"
-                                    options="{'no_create': True}"
-                                />
                                 <field name="company_id" column_invisible="1" />
                                 <field name="currency_id" column_invisible="1" />
                                 <field name="original_line_id" column_invisible="1" />
@@ -52,9 +48,8 @@
                 </div>
                 <div class="alert alert-info" role="alert">
                     <strong>Note:</strong> This action will modify the payment due dates
-                    and amounts on the posted invoice. The fiscal document (NFe) will
-                    not be affected. A record of this change will be logged in the
-                    invoice's chatter.
+                    and amounts on the posted invoice. A record of this change will be
+                    logged in the invoice's chatter.
                 </div>
                 <footer>
                     <button

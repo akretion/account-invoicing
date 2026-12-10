@@ -109,9 +109,6 @@ class InstallmentRenegotiationWizard(models.TransientModel):
                 {
                     "date_maturity": line.get("date"),
                     "amount": line.get("foreign_amount", 0.0),
-                    "payment_mode_id": self.move_id.payment_mode_id.id
-                    if "payment_mode_id" in self.move_id._fields
-                    else False,
                 }
             )
             for line in pay_term.get("line_ids", [])
@@ -149,14 +146,15 @@ class InstallmentRenegotiationWizard(models.TransientModel):
         )
         commands = [Command.clear()]
         for line in payment_lines:
-            vals = {
-                "original_line_id": line.id,
-                "date_maturity": line.date_maturity,
-                "amount": abs(line.amount_currency),
-            }
-            if "payment_mode_id" in line._fields:
-                vals["payment_mode_id"] = line.payment_mode_id.id
-            commands.append(Command.create(vals))
+            commands.append(
+                Command.create(
+                    {
+                        "original_line_id": line.id,
+                        "date_maturity": line.date_maturity,
+                        "amount": abs(line.amount_currency),
+                    }
+                )
+            )
         self.line_ids = commands
 
     @api.depends("line_ids.amount")
@@ -232,17 +230,7 @@ class InstallmentRenegotiationWizard(models.TransientModel):
                 "date_maturity": line.date_maturity,
                 "amount_currency": line.amount_currency,
             }
-            if "payment_mode_id" in line._fields and line.payment_mode_id:
-                data["payment_mode"] = line.payment_mode_id.name
             old_lines_data.append(data)
-
-        # DUCK TYPING: Handle account_payment_order and CNAB lifecycles safely
-        for line in original_lines:
-            if hasattr(line, "payment_line_ids"):
-                if hasattr(line, "_cnab_already_start") and line._cnab_already_start():
-                    line.update_cnab_for_cancel_invoice()
-                else:
-                    line.payment_line_ids.unlink()
 
         sign = 1 if move.is_inbound() else -1
 
@@ -284,8 +272,6 @@ class InstallmentRenegotiationWizard(models.TransientModel):
                 "account_id": account_id,
                 "original_line_id": wiz_line.original_line_id.id,
             }
-            if wiz_line.payment_mode_id:
-                vals["payment_mode_id"] = wiz_line.payment_mode_id.id
 
             new_line_vals.append(vals)
 
@@ -317,14 +303,8 @@ class InstallmentRenegotiationWizard(models.TransientModel):
                 "currency_id": move.currency_id.id,
                 "partner_id": move.partner_id.id,
             }
-            if "payment_mode_id" in vals:
-                create_vals["payment_mode_id"] = vals["payment_mode_id"]
 
             self.env["account.move.line"].with_context(**ctx).sudo().create(create_vals)
-
-        # DUCK TYPING: Generate New Boletos / CNAB records (Inclusão)
-        if hasattr(move, "load_cnab_info"):
-            move.load_cnab_info()
 
         new_lines = move.line_ids.filtered(
             lambda line: line.display_type == "payment_term" and not line.reconciled
@@ -335,8 +315,6 @@ class InstallmentRenegotiationWizard(models.TransientModel):
                 "date_maturity": line.date_maturity,
                 "amount_currency": line.amount_currency,
             }
-            if hasattr(line, "payment_mode_id") and line.payment_mode_id:
-                data["payment_mode"] = line.payment_mode_id.name
             new_lines_data.append(data)
 
         # Post message to chatter
@@ -381,12 +359,6 @@ class InstallmentRenegotiationWizardLine(models.TransientModel):
         comodel_name="res.currency",
         related="wizard_id.currency_id",
         readonly=True,
-    )
-
-    payment_mode_id = fields.Many2one(
-        comodel_name="account.payment.mode",
-        string="Payment Mode",
-        domain="[('company_id', '=', company_id)]",
     )
 
     company_id = fields.Many2one(related="wizard_id.company_id")
