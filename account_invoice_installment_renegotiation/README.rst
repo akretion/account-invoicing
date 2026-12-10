@@ -1,6 +1,6 @@
-===========================================
-Brazilian Account Installment Renegotiation
-===========================================
+=========================================
+Account Invoice Installment Renegotiation
+=========================================
 
 .. 
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -28,28 +28,73 @@ Brazilian Account Installment Renegotiation
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module allows renegotiating payment installments on posted invoices
-without having to reset them to draft.
+This module allows renegotiating the payment installments of a posted
+invoice without having to reset it to draft.
 
-In Brazilian fiscal scenarios, it's common to need to adjust payment due
-dates and amounts after an invoice (NFe) has been validated. This module
-provides a wizard to modify the payment terms while keeping the fiscal
-document unchanged.
+Once an invoice is posted, its payment terms are frozen: the only way to
+change a due date is to reset the invoice to draft, which renumbers it
+and breaks the audit trail. This module adds a wizard to renegotiate the
+installments in place, from the invoice form view.
 
 Features:
 
-- Renegotiate payment installments on posted invoices
-- Modify due dates and amounts while keeping the total unchanged
-- Re-generate all installments from the payment term if needed
-- Edit the payment mode on installments (supports heterogenous payment
-  modes)
-- Automatically logs changes in the invoice's chatter
-- Does not affect the fiscal document (NFe)
+- Change the due dates of the installments of a posted invoice
+- Change their amounts, or the number of installments, while keeping the
+  invoice total unchanged
+- Re-generate all the installments from a payment term
+- Log the previous and the new installments in the invoice's chatter
+
+Origin
+------
+
+Extracted from
+``l10n_br_account_renegotiation <https://github.com/OCA/l10n-brazil/tree/18.0/l10n_br_account_renegotiation>``\ \_,
+which keeps the Brazilian specificities (payment modes, bank payment
+order life cycle) and is built on top of the bank-payment modules.
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+The **Renegotiate Installments** button is available on posted invoices
+and bills, as long as at least one installment is not fully paid.
+
+The wizard lists the unpaid installments. Change their due dates, their
+amounts, or add/remove installments, then apply. The invoice total must
+remain unchanged: the button is only available once the difference is
+zero.
+
+Two behaviours:
+
+- Changing **only the due dates** updates the existing journal items.
+  This works even when an installment is already (partially) paid, and
+  it keeps the reconciliations and the numbering of the journal items.
+- Changing **the amounts or the number of installments** re-creates the
+  journal items. Installments that are already (partially) reconciled
+  have to be unreconciled first, as the reconciliation is linked to a
+  journal item that no longer exists afterwards. It is also impossible
+  in a journal protected against inalterability (hash chain), where the
+  journal items of a posted entry cannot be deleted at all.
+- An early payment discount is refused to be re-created, because the
+  discount is stored on the installment itself and would be lost. Either
+  record another payment term on the invoice first, or only change the
+  due dates.
+
+A new payment term can be selected to regenerate the installments from
+it, starting from the invoice date or from any other date.
+
+Note that the **Due Date** field of the invoice is recomputed from the
+installments, so it follows the last one after the renegotiation.
+
+The fiscal lock dates only protect the amounts: the due dates of an
+invoice of a closed period can be renegotiated, as the due date is not
+part of the accounting data locked by the period. Changing the amounts
+or the number of installments of such an invoice is however refused, as
+the journal items are re-created.
 
 Bug Tracker
 ===========
@@ -73,6 +118,9 @@ Contributors
 ------------
 
 - Raphael Valyi <raphael.valyi@akretion.com>
+- Luis Felipe Miléo <mileo@kmee.com.br>
+- Felipe Motter <felipe@engenere.one>
+- Florian da Costa <florian.dacosta@akretion.com>
 
 Maintainers
 -----------
@@ -87,13 +135,16 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
+.. |maintainer-florian-dacosta| image:: https://github.com/florian-dacosta.png?size=40px
+    :target: https://github.com/florian-dacosta
+    :alt: florian-dacosta
 .. |maintainer-rvalyi| image:: https://github.com/rvalyi.png?size=40px
     :target: https://github.com/rvalyi
     :alt: rvalyi
 
-Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
+Current `maintainers <https://odoo-community.org/page/maintainer-role>`__:
 
-|maintainer-rvalyi| 
+|maintainer-florian-dacosta| |maintainer-rvalyi| 
 
 This module is part of the `OCA/account-invoicing <https://github.com/OCA/account-invoicing/tree/18.0/account_invoice_installment_renegotiation>`_ project on GitHub.
 

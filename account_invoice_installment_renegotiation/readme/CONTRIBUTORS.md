@@ -1,3 +1,4 @@
   - Raphael Valyi \<<raphael.valyi@akretion.com>\>
   - Luis Felipe Miléo \<<mileo@kmee.com.br>\>
   - Felipe Motter \<<felipe@engenere.one>\>
+  - Florian da Costa \<<florian.dacosta@akretion.com>\>

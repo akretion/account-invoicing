@@ -19,5 +19,5 @@ Origin
 
 Extracted from `l10n_br_account_renegotiation
 <https://github.com/OCA/l10n-brazil/tree/18.0/l10n_br_account_renegotiation>`_,
-which keeps the Brazilian specificities (payment modes and bank payment
-order life cycle) on top of this generic module.
+which keeps the Brazilian specificities (payment modes, bank payment order
+life cycle) and is built on top of the bank-payment modules.

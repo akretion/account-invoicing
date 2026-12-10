@@ -1,9 +1,12 @@
 # Copyright 2026 - TODAY Akretion - Raphael Valyi <raphael.valyi@akretion.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from collections import defaultdict
+
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare
+from odoo.tools.misc import format_amount, format_date
 
 
 class InstallmentRenegotiationWizard(models.TransientModel):
@@ -61,10 +64,85 @@ class InstallmentRenegotiationWizard(models.TransientModel):
     )
 
     starting_date = fields.Date(
+        required=True,
         help="Base date for computing the new payment term. "
         "Leave as the Invoice Date for corrections, "
         "or change to today's date for debt renegotiations.",
     )
+
+    # -------------------------------------------------------------------------
+    # HELPERS
+    # -------------------------------------------------------------------------
+
+    def _get_unreconciled_payment_term_lines(self):
+        self.ensure_one()
+        return self.move_id.line_ids.filtered(
+            lambda line: line.display_type == "payment_term" and not line.reconciled
+        )
+
+    def _get_installment_lines_data(self, lines):
+        return [
+            {
+                "date_maturity": line.date_maturity,
+                "amount_currency": line.amount_currency,
+            }
+            for line in lines.sorted("date_maturity")
+        ]
+
+    def _match_original_lines(self):
+        """Pair the wizard lines with the installments of the invoice.
+
+        Return a dict {wizard line id: invoice line} when the wizard only moves
+        the due dates, and None when the installments have to be re-created.
+        """
+        self.ensure_one()
+        original_lines = self._get_unreconciled_payment_term_lines()
+        if len(self.line_ids) != len(original_lines):
+            return None
+        lines_by_amount = defaultdict(list)
+        for line in original_lines.sorted("date_maturity"):
+            lines_by_amount[self.currency_id.round(abs(line.amount_currency))].append(
+                line
+            )
+        matching = {}
+        for wizard_line in self.line_ids.sorted("date_maturity"):
+            candidates = lines_by_amount[self.currency_id.round(wizard_line.amount)]
+            if not candidates:
+                return None
+            matching[wizard_line.id] = candidates.pop(0)
+        return matching
+
+    def _is_only_due_date_change(self):
+        """Tell whether the installment amounts are all left unchanged.
+
+        In that case the existing journal items are updated in place: this
+        keeps their reconciliations, allows to change the due date of an
+        installment that is already partially paid, and works on journals
+        with a restricted hash mode (the due date is not part of the hash).
+        """
+        self.ensure_one()
+        return self._match_original_lines() is not None
+
+    def _payment_term_changed(self):
+        """Tell whether another payment term has to be recorded on the invoice."""
+        self.ensure_one()
+        return bool(self.payment_term_id) and (
+            self.move_id.invoice_payment_term_id != self.payment_term_id
+        )
+
+    def _has_changes(self, matching):
+        """Tell whether the wizard actually changes anything."""
+        self.ensure_one()
+        if matching is None or self._payment_term_changed():
+            return True
+        return any(
+            wizard_line.date_maturity != matching[wizard_line.id].date_maturity
+            for wizard_line in self.line_ids
+        )
+
+    # -------------------------------------------------------------------------
+    # ONCHANGE / CRUD
+    # -------------------------------------------------------------------------
 
     @api.onchange("payment_term_id", "starting_date")
     def _onchange_payment_term_id(self):
@@ -107,8 +185,8 @@ class InstallmentRenegotiationWizard(models.TransientModel):
         commands += [
             Command.create(
                 {
-                    "date_maturity": line.get("date"),
-                    "amount": line.get("foreign_amount", 0.0),
+                    "date_maturity": fields.Date.to_date(line["date"]),
+                    "amount": line["foreign_amount"],
                 }
             )
             for line in pay_term.get("line_ids", [])
@@ -139,17 +217,11 @@ class InstallmentRenegotiationWizard(models.TransientModel):
     def _populate_lines(self):
         """Populate wizard lines from the invoice's unreconciled payment_term lines."""
         self.ensure_one()
-
-        # Get unreconciled payment_term lines
-        payment_lines = self.move_id.line_ids.filtered(
-            lambda line: line.display_type == "payment_term" and not line.reconciled
-        )
         commands = [Command.clear()]
-        for line in payment_lines:
+        for line in self._get_unreconciled_payment_term_lines().sorted("date_maturity"):
             commands.append(
                 Command.create(
                     {
-                        "original_line_id": line.id,
                         "date_maturity": line.date_maturity,
                         "amount": abs(line.amount_currency),
                     }
@@ -161,17 +233,19 @@ class InstallmentRenegotiationWizard(models.TransientModel):
     def _compute_totals(self):
         for wizard in self:
             # Calculate original total from unreconciled payment_term lines
-            payment_lines = wizard.move_id.line_ids.filtered(
-                lambda line: line.display_type == "payment_term" and not line.reconciled
-            )
+            payment_lines = wizard._get_unreconciled_payment_term_lines()
             wizard.original_total = sum(
                 abs(line.amount_currency) for line in payment_lines
             )
             wizard.new_total = sum(wizard.line_ids.mapped("amount"))
             wizard.difference = wizard.new_total - wizard.original_total
 
+    # -------------------------------------------------------------------------
+    # VALIDATION
+    # -------------------------------------------------------------------------
+
     def _validate_renegotiation(self):
-        """Validate that the renegotiation is valid before applying."""
+        """Validate that the renegotiation is valid before applying it."""
         self.ensure_one()
 
         # Check user permission
@@ -212,118 +286,234 @@ class InstallmentRenegotiationWizard(models.TransientModel):
         if any(not line.date_maturity for line in self.line_ids):
             raise UserError(_("All installments must have a due date."))
 
+        if not self._is_only_due_date_change():
+            self._check_installments_can_be_recreated()
+
+    def _check_installments_can_be_recreated(self):
+        """Check the installments can be removed and re-created."""
+        self.ensure_one()
+        # The due date is not protected by the lock dates, but the journal
+        # items are re-created here, which is forbidden in a closed period.
+        self.move_id._check_fiscal_lock_dates()
+        self._check_hashed_entry()
+        self._check_early_payment_discount()
+        self._check_unreconciled_installments()
+
+    def _check_early_payment_discount(self):
+        """The early payment discount is stored on the installment itself."""
+        self.ensure_one()
+        payment_term = self.payment_term_id or self.move_id.invoice_payment_term_id
+        if not payment_term.early_discount:
+            return
+        raise UserError(
+            _(
+                "The payment term %(term)s grants an early payment discount, "
+                "which is stored on the installment itself: re-creating the "
+                "installments would lose it.\n\n"
+                "Record another payment term on the invoice, or only change "
+                "the due dates.",
+                term=payment_term.display_name,
+            )
+        )
+
+    def _check_hashed_entry(self):
+        """A hashed entry is legally not allowed to lose journal items."""
+        self.ensure_one()
+        move = self.move_id
+        if move.inalterable_hash:
+            raise UserError(
+                _(
+                    "The journal entry %(move)s is locked against inalterability "
+                    "(hash chain): its journal items cannot be deleted, so the "
+                    "installments cannot be re-created. Only their due dates can "
+                    "be changed.",
+                    move=move.display_name,
+                )
+            )
+
+    def _check_unreconciled_installments(self):
+        """The installments are re-created, which is forbidden once reconciled."""
+        self.ensure_one()
+        reconciled_lines = self._get_unreconciled_payment_term_lines().filtered(
+            lambda line: line.matched_debit_ids or line.matched_credit_ids
+        )
+        if not reconciled_lines:
+            return
+        details = "\n".join(
+            f"- {format_date(self.env, line.date_maturity)}: "
+            f"{format_amount(self.env, abs(line.amount_currency), self.currency_id)}"
+            for line in reconciled_lines.sorted("date_maturity")
+        )
+        raise UserError(
+            _(
+                "These installments are already (partially) reconciled:\n"
+                "%(details)s\n\n"
+                "Unreconcile them first: the installments are re-created as "
+                "soon as their amount or their number changes.",
+                details=details,
+            )
+        )
+
+    # -------------------------------------------------------------------------
+    # ACTIONS
+    # -------------------------------------------------------------------------
+
     def action_apply(self):
         """Apply the renegotiation to the invoice."""
         self.ensure_one()
+        matching = self._match_original_lines()
         self._validate_renegotiation()
 
         move = self.move_id
+        original_lines = self._get_unreconciled_payment_term_lines()
 
-        # Capture original state for audit trail
-        original_lines = move.line_ids.filtered(
-            lambda line: line.display_type == "payment_term" and not line.reconciled
-        )
+        if not self._has_changes(matching):
+            return {"type": "ir.actions.act_window_close"}
 
-        old_lines_data = []
-        for line in original_lines.sorted("date_maturity"):
-            data = {
-                "date_maturity": line.date_maturity,
-                "amount_currency": line.amount_currency,
-            }
-            old_lines_data.append(data)
+        old_lines_data = self._get_installment_lines_data(original_lines)
 
-        sign = 1 if move.is_inbound() else -1
-
-        # Prepare context for bypassing readonly restrictions
         ctx = dict(
             self.env.context,
             skip_invoice_sync=True,
-            allow_installment_renegotiation=True,
             check_move_validity=False,
-            skip_readonly_check=True,
         )
+        self._write_payment_term(ctx)
 
-        # Get the receivable/payable account from existing lines
-        account_id = original_lines[0].account_id.id
+        if matching is None:
+            self._recreate_installments(original_lines, ctx)
+        else:
+            self._update_due_dates(matching)
 
-        # Build list of operations: update, create, delete
-        wizard_lines = self.line_ids.sorted("date_maturity")
+        self._update_invoice_due_date()
 
-        # Prepare new line values
-        new_line_vals = []
-        for wiz_line in wizard_lines:
-            amount_currency = sign * wiz_line.amount
-            # For multi-currency, compute balance
-            if move.currency_id != move.company_currency_id:
-                balance = move.currency_id._convert(
-                    amount_currency,
-                    move.company_currency_id,
-                    move.company_id,
-                    move.date,
-                )
-            else:
-                balance = amount_currency
-
-            vals = {
-                "date_maturity": wiz_line.date_maturity,
-                "amount_currency": amount_currency,
-                "debit": balance if balance > 0 else 0,
-                "credit": -balance if balance < 0 else 0,
-                "account_id": account_id,
-                "original_line_id": wiz_line.original_line_id.id,
-            }
-
-            new_line_vals.append(vals)
-
-        move.with_context(**ctx).sudo()
-
-        if (
-            hasattr(self, "payment_term_id")
-            and self.payment_term_id
-            and move.invoice_payment_term_id != self.payment_term_id
-        ):
-            move.with_context(**ctx).sudo().write(
-                {"invoice_payment_term_id": self.payment_term_id.id}
-            )
-
-        original_lines.with_context(
-            **ctx, dynamic_unlink=True, force_delete=True
-        ).sudo().unlink()
-
-        for vals in new_line_vals:
-            create_vals = {
-                "move_id": move.id,
-                "display_type": "payment_term",
-                "name": "",
-                "account_id": vals["account_id"],
-                "date_maturity": vals["date_maturity"],
-                "amount_currency": vals["amount_currency"],
-                "debit": vals["debit"],
-                "credit": vals["credit"],
-                "currency_id": move.currency_id.id,
-                "partner_id": move.partner_id.id,
-            }
-
-            self.env["account.move.line"].with_context(**ctx).sudo().create(create_vals)
-
-        new_lines = move.line_ids.filtered(
-            lambda line: line.display_type == "payment_term" and not line.reconciled
-        )
-        new_lines_data = []
-        for line in new_lines.sorted("date_maturity"):
-            data = {
-                "date_maturity": line.date_maturity,
-                "amount_currency": line.amount_currency,
-            }
-            new_lines_data.append(data)
+        # The installments no longer match the payment term, remember it.
+        move.is_manually_modified = True
 
         # Post message to chatter
-        message = move._get_installment_renegotiation_message(
-            old_lines_data, new_lines_data
+        move.message_post(
+            body=move._get_installment_renegotiation_message(
+                old_lines_data,
+                self._get_installment_lines_data(
+                    self._get_unreconciled_payment_term_lines()
+                ),
+            )
         )
-        move.message_post(body=message)
 
         return {"type": "ir.actions.act_window_close"}
+
+    def _update_due_dates(self, matching):
+        """Move the due dates of the existing installments, in place."""
+        for wizard_line in self.line_ids:
+            matching[wizard_line.id].date_maturity = wizard_line.date_maturity
+
+    def _update_invoice_due_date(self):
+        """Keep the Due Date of the invoice in line with its installments.
+
+        `invoice_date_due` is computed from the payment term, not from the
+        installments, so it has to be set again once they are modified.
+
+        The write is done with `skip_invoice_sync`: `invoice_date_due` is a
+        dependency of `needed_terms`, and without a payment term it is even the
+        key of the installments to synchronize. Writing it would make the core
+        re-synchronize the installments from the payment term and destroy the
+        ones that have just been renegotiated.
+        """
+        self.ensure_one()
+        move = self.move_id
+        due_dates = move.line_ids.filtered(
+            lambda line: line.display_type == "payment_term"
+        ).mapped("date_maturity")
+        if due_dates and move.invoice_date_due != max(due_dates):
+            move.with_context(skip_invoice_sync=True).invoice_date_due = max(due_dates)
+
+    def _write_payment_term(self, ctx):
+        """Record the new payment term on the invoice.
+
+        `invoice_payment_term_id` is not writable on a posted move, while the
+        installments are driven by the payment term selected in the wizard.
+        """
+        self.ensure_one()
+        if not self._payment_term_changed():
+            return
+        self.move_id.with_context(**dict(ctx, skip_readonly_check=True)).write(
+            {"invoice_payment_term_id": self.payment_term_id.id}
+        )
+
+    def _recreate_installments(self, original_lines, ctx):
+        """Remove and re-create the installments, keeping the invoice total.
+
+        The old and the new journal items never balance together, hence the
+        balance check is disabled for these operations and verified at the end.
+        """
+        move = self.move_id
+
+        sign = 1 if sum(original_lines.mapped("balance")) > 0 else -1
+        amount_currency_total = sum(original_lines.mapped("amount_currency"))
+        balance_total = sum(original_lines.mapped("balance"))
+        # Keep the company currency rate used when the invoice was posted
+        # instead of applying the rate of the current date.
+        rate = balance_total / amount_currency_total if amount_currency_total else 1.0
+
+        account = original_lines[0].account_id
+        vals_list = []
+        balances = []
+        for wizard_line in self.line_ids.sorted("date_maturity"):
+            amount_currency = sign * wizard_line.amount
+            balance = move.company_currency_id.round(amount_currency * rate)
+            balances.append(balance)
+            vals_list.append(
+                {
+                    "move_id": move.id,
+                    "display_type": "payment_term",
+                    "account_id": account.id,
+                    "date_maturity": wizard_line.date_maturity,
+                    "amount_currency": amount_currency,
+                    "currency_id": move.currency_id.id,
+                    "partner_id": move.partner_id.id,
+                }
+            )
+        # Absorb the rounding of the rate application on the last installment so
+        # that the move remains balanced with the amount that has been posted.
+        delta = balance_total - sum(balances)
+        if not move.company_currency_id.is_zero(delta):
+            balances[-1] += delta
+        for vals, balance in zip(vals_list, balances, strict=False):
+            vals["balance"] = balance
+
+        self._hook_before_installments_unlink(original_lines)
+        self.env["account.move.line"].with_context(**ctx).create(vals_list)
+        # An invoice must not lose its journal items without these keys: they
+        # disable the checks protecting the posted entries and the payment
+        # terms. The hash chain protection is not affected.
+        original_lines.with_context(
+            **dict(ctx, dynamic_unlink=True, force_delete=True)
+        ).unlink()
+        self._hook_after_installments_recreate()
+
+        if not move.company_currency_id.is_zero(sum(move.line_ids.mapped("balance"))):
+            raise UserError(
+                _(
+                    "The renegotiation would unbalance the journal entry "
+                    "%(move)s, it has been aborted.",
+                    move=move.display_name,
+                )
+            )
+
+    def _hook_before_installments_unlink(self, lines):
+        """Hook called before the removal of the old installments.
+
+        Modules linking records to the journal items of the installments (e.g.
+        bank payment lines) can override it to update those records.
+        """
+        self.ensure_one()
+
+    def _hook_after_installments_recreate(self):
+        """Hook called once the new installments have been created.
+
+        Modules linking records to the journal items of the installments (e.g.
+        bank payment lines) can override it to recreate those records.
+        """
+        self.ensure_one()
 
 
 class InstallmentRenegotiationWizardLine(models.TransientModel):
@@ -336,13 +526,6 @@ class InstallmentRenegotiationWizardLine(models.TransientModel):
         string="Wizard",
         required=True,
         ondelete="cascade",
-    )
-
-    original_line_id = fields.Many2one(
-        comodel_name="account.move.line",
-        string="Original Line",
-        readonly=True,
-        help="The original invoice line this installment is based on (if any)",
     )
 
     date_maturity = fields.Date(

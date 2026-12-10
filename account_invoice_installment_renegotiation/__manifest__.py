@@ -14,6 +14,11 @@
     "depends": [
         "account",
     ],
+    # The Brazilian module still carries its own implementation of the
+    # renegotiation: both modules may not be installed at the same time. This
+    # exclusion has to be dropped as soon as l10n_br_account_renegotiation
+    # depends on this generic module.
+    "excludes": ["l10n_br_account_renegotiation"],
     "data": [
         "security/ir.model.access.csv",
         "wizards/installment_renegotiation_wizard_views.xml",
