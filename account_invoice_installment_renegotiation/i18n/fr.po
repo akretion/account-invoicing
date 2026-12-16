@@ -1,0 +1,293 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* account_invoice_installment_renegotiation
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 08:30+0000\n"
+"PO-Revision-Date: 2026-12-16 09:00+0000\n"
+"Last-Translator: Florian da Costa <florian.dacosta@akretion.com>\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/models/account_move.py:0
+msgid "<p><strong>Payment Installments Renegotiated</strong></p><p><strong>Previous installments:</strong><br/>%(old)s</p><p><strong>New installments:</strong><br/>%(new)s</p>"
+msgstr "<p><strong>Échéances renégociées</strong></p><p><strong>Échéances précédentes :</strong><br/>%(old)s</p><p><strong>Nouvelles échéances :</strong><br/>%(new)s</p>"
+
+#. module: account_invoice_installment_renegotiation
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_renegotiation.view_installment_renegotiation_wizard_form
+msgid "<strong>Note:</strong> This action will modify the payment due dates\n"
+"                    and amounts on the posted invoice. A record of this change will be\n"
+"                    logged in the invoice's chatter."
+msgstr "<strong>Note :</strong> Cette action va modifier les dates d'échéance et les montants des échéances de la facture comptabilisée. Une trace de cette modification sera ajoutée dans le fil de discussion de la facture."
+
+#. module: account_invoice_installment_renegotiation
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_renegotiation.view_installment_renegotiation_wizard_form
+msgid "<strong>Warning:</strong> The total amount must remain unchanged.\n"
+"                    Please adjust the installment amounts so the difference is zero."
+msgstr "<strong>Attention :</strong> Le montant total doit rester inchangé. Veuillez ajuster les montants des échéances pour que la différence soit nulle."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "All installment amounts must be greater than zero."
+msgstr "Tous les montants des échéances doivent être supérieurs à zéro."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "All installments must have a due date."
+msgstr "Toutes les échéances doivent avoir une date."
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__amount
+msgid "Amount"
+msgstr "Montant"
+
+#. module: account_invoice_installment_renegotiation
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_renegotiation.view_installment_renegotiation_wizard_form
+msgid "Apply"
+msgstr "Appliquer"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,help:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__starting_date
+msgid "Base date for computing the new payment term. Leave as the Invoice Date for corrections, or change to today's date for debt renegotiations."
+msgstr "Date de base pour le calcul de la nouvelle condition de paiement. Laissez la date de la facture pour de simples corrections, ou passez à la date du jour pour une renégociation de dette."
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_bank_statement_line__can_renegotiate_installments
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_move__can_renegotiate_installments
+msgid "Can Renegotiate Installments"
+msgstr "Peut renégocier les échéances"
+
+#. module: account_invoice_installment_renegotiation
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_renegotiation.view_installment_renegotiation_wizard_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__company_id
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__create_uid
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__create_date
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__currency_id
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__difference
+msgid "Difference"
+msgstr "Différence"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,help:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__difference
+msgid "Difference between original and new totals (must be zero)"
+msgstr "Différence entre le total initial et le nouveau total (doit être nulle)"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__display_name
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__date_maturity
+msgid "Due Date"
+msgstr "Date d'échéance"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__id
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model,name:account_invoice_installment_renegotiation.model_account_installment_renegotiation_wizard
+msgid "Installment Renegotiation Wizard"
+msgstr "Assistant de renégociation des échéances"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model,name:account_invoice_installment_renegotiation.model_account_installment_renegotiation_wizard_line
+msgid "Installment Renegotiation Wizard Line"
+msgstr "Ligne de l'assistant de renégociation des échéances"
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/models/account_move.py:0
+msgid "Installment renegotiation is only available for invoices and bills."
+msgstr "La renégociation des échéances n'est disponible que pour les factures client et fournisseur."
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_renegotiation.view_installment_renegotiation_wizard_form
+msgid "Installments"
+msgstr "Échéances"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__move_id
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model,name:account_invoice_installment_renegotiation.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__write_uid
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__write_date
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__payment_term_id
+msgid "New Payment Term"
+msgstr "Nouvelle condition de paiement"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__new_total
+msgid "New Total"
+msgstr "Nouveau total"
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/models/account_move.py:0
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "Only users with 'Billing Administrator' rights can renegotiate installments."
+msgstr "Seuls les utilisateurs ayant les droits de « Administrateur de facturation » peuvent renégocier les échéances."
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__original_total
+msgid "Original Total"
+msgstr "Total initial"
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_renegotiation.view_installment_renegotiation_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_renegotiation.view_move_form_renegotiation
+msgid "Renegotiate Installments"
+msgstr "Renégocier les échéances"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,help:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__payment_term_id
+msgid "Select a payment term to automatically regenerate the installments."
+msgstr "Sélectionnez une condition de paiement pour régénérer automatiquement les échéances."
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__starting_date
+msgid "Starting Date"
+msgstr "Date de départ"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,help:account_invoice_installment_renegotiation.field_account_bank_statement_line__can_renegotiate_installments
+#: model:ir.model.fields,help:account_invoice_installment_renegotiation.field_account_move__can_renegotiate_installments
+msgid "Technical field to determine if installment renegotiation is available"
+msgstr "Champ technique pour déterminer si la renégociation des échéances est disponible"
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "The invoice must be posted to renegotiate installments."
+msgstr "La facture doit être comptabilisée pour renégocier les échéances."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "The journal entry %(move)s is locked against inalterability (hash chain): its journal items cannot be deleted, so the installments cannot be re-created. Only their due dates can be changed."
+msgstr "La pièce comptable %(move)s est protégée en inaltérabilité (chaîne de hachage) : ses écritures ne peuvent pas être supprimées, les échéances ne peuvent donc pas être recréées. Seules leurs dates d'échéance peuvent être modifiées."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "The payment term %(term)s grants an early payment discount, which is stored on the installment itself: re-creating the installments would lose it.\n"
+"\n"
+"Record another payment term on the invoice, or only change the due dates."
+msgstr "La condition de paiement %(term)s accorde un escompte pour paiement anticipé, qui est enregistré sur l'échéance elle-même : recréer les échéances le perdrait.\n"
+"\n"
+"Enregistrez d'abord une autre condition de paiement sur la facture, ou ne modifiez que les dates d'échéance."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "The renegotiation would unbalance the journal entry %(move)s, it has been aborted."
+msgstr "La renégociation déséquilibrerait la pièce comptable %(move)s, elle a été annulée."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "The total amount of installments must remain unchanged. Current difference: %(diff)s"
+msgstr "Le montant total des échéances doit rester inchangé. Différence actuelle : %(diff)s"
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/models/account_move.py:0
+msgid "There are no unreconciled payment term lines to renegotiate. All installments have been paid or reconciled."
+msgstr "Il n'y a aucune échéance non lettrée à renégocier. Toutes les échéances ont été payées ou lettrées."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "These installments are already (partially) reconciled:\n"
+"%(details)s\n"
+"\n"
+"Unreconcile them first: the installments are re-created as soon as their amount or their number changes."
+msgstr "Ces échéances sont déjà (partiellement) lettrées :\n"
+"%(details)s\n"
+"\n"
+"Délettrez-les d'abord : les échéances sont recréées dès que leur montant ou leur nombre change."
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,help:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__new_total
+msgid "Total amount of new installments"
+msgstr "Montant total des nouvelles échéances"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,help:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard__original_total
+msgid "Total amount of unreconciled installments before renegotiation"
+msgstr "Montant total des échéances non lettrées avant renégociation"
+
+#. module: account_invoice_installment_renegotiation
+#: model:ir.model.fields,field_description:account_invoice_installment_renegotiation.field_account_installment_renegotiation_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Assistant"
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/models/account_move.py:0
+msgid "You can only renegotiate installments on posted invoices."
+msgstr "Vous ne pouvez renégocier les échéances que sur des factures comptabilisées."
+
+#. module: account_invoice_installment_renegotiation
+#. odoo-python
+#: code:addons/account_invoice_installment_renegotiation/wizards/installment_renegotiation_wizard.py:0
+msgid "You must have at least one installment."
+msgstr "Vous devez avoir au moins une échéance."
