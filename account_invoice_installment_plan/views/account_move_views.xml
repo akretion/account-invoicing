@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Akretion France (http://www.akretion.com/)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form.installment.plan</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="can_manage_installment_plan" invisible="1" />
+                <button
+                    name="action_open_installment_plan_wizard"
+                    string="Installment Plan"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not can_manage_installment_plan"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    id="installment_plan"
+                    name="installment_plan"
+                    string="Installments"
+                    invisible="not installment_ids"
+                >
+                    <group>
+                        <field name="installment_amount_due" />
+                    </group>
+                    <field name="installment_ids" readonly="1">
+                        <list decoration-success="paid" decoration-muted="paid">
+                            <field name="date_maturity" />
+                            <field name="amount" sum="Total" />
+                            <field name="paid" />
+                            <field name="currency_id" column_invisible="1" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
