@@ -1,0 +1,289 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* account_invoice_installment_plan
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 18:03+0000\n"
+"PO-Revision-Date: 2026-12-18 09:50+0000\n"
+"Last-Translator: Florian da Costa <florian.dacosta@akretion.com>\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "All installments must have a due date."
+msgstr "Toutes les échéances doivent avoir une date."
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__amount
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__amount
+msgid "Amount"
+msgstr "Montant"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,help:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__paid_amount
+msgid "Amount already paid on the invoice."
+msgstr "Montant déjà payé sur la facture."
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,help:account_invoice_installment_plan.field_account_bank_statement_line__installment_amount_due
+#: model:ir.model.fields,help:account_invoice_installment_plan.field_account_move__installment_amount_due
+msgid "Amount of the installments already due and not covered by the payments received. Falls back to the residual amount of the invoice when no installment plan is defined."
+msgstr "Montant des échéances déjà échues et non couvertes par les paiements reçus. Revient au montant résiduel de la facture lorsqu'aucun échéancier n'est défini."
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,help:account_invoice_installment_plan.field_account_move_installment__paid
+msgid "An installment is paid when the amount already paid on the invoice covers it entirely. A partially paid installment is not paid."
+msgstr "Une échéance est payée lorsque le montant déjà payé sur la facture la couvre entièrement. Une échéance partiellement payée n'est pas payée."
+
+#. module: account_invoice_installment_plan
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.account_invoice_installment_plan_wizard_form
+msgid "Apply"
+msgstr "Appliquer"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_bank_statement_line__can_manage_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move__can_manage_installment_plan
+msgid "Can Manage Installment Plan"
+msgstr "Peut gérer l'échéancier"
+
+#. module: account_invoice_installment_plan
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.account_invoice_installment_plan_wizard_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__company_id
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__create_uid
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__create_uid
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__create_date
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__create_date
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__currency_id
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__currency_id
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__difference
+msgid "Difference"
+msgstr "Différence"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__display_name
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__display_name
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__date_maturity
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__date_maturity
+msgid "Due Date"
+msgstr "Date d'échéance"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__id
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__id
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_bank_statement_line__installment_amount_due
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move__installment_amount_due
+msgid "Installment Amount Due"
+msgstr "Montant dû des échéances"
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.account_invoice_installment_plan_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.view_move_form
+msgid "Installment Plan"
+msgstr "Échéancier"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__installment_total
+msgid "Installment Total"
+msgstr "Total des échéances"
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/models/account_move.py:0
+msgid "Installment plan removed. Previous plan: %(old)s."
+msgstr "Échéancier supprimé. Échéancier précédent : %(old)s."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "Installment plan updated. Previous plan: %(old)s. New plan: %(new)s."
+msgstr "Échéancier mis à jour. Échéancier précédent : %(old)s. Nouvel échéancier : %(new)s."
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_bank_statement_line__installment_ids
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__line_ids
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move__installment_ids
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.view_move_form
+msgid "Installments"
+msgstr "Échéances"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__move_id
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__move_id
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model,name:account_invoice_installment_plan.model_account_move_installment
+msgid "Invoice Installment"
+msgstr "Échéance de facture"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model,name:account_invoice_installment_plan.model_account_invoice_installment_plan_wizard
+msgid "Invoice Installment Plan Wizard"
+msgstr "Assistant d'échéancier de facture"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model,name:account_invoice_installment_plan.model_account_invoice_installment_plan_wizard_line
+msgid "Invoice Installment Plan Wizard Line"
+msgstr "Ligne de l'assistant d'échéancier de facture"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__invoice_total
+msgid "Invoice Total"
+msgstr "Total de la facture"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model,name:account_invoice_installment_plan.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__write_uid
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__write_uid
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__write_date
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__write_date
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: account_invoice_installment_plan
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.account_invoice_installment_plan_wizard_form
+msgid "No installment: applying will remove the installment plan."
+msgstr "Aucune échéance : l'application supprimera l'échéancier."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "Only users able to manage invoices can define an installment plan."
+msgstr "Seuls les utilisateurs autorisés à gérer les factures peuvent définir un échéancier."
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_move_installment__paid
+msgid "Paid"
+msgstr "Payée"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard__paid_amount
+msgid "Paid Amount"
+msgstr "Montant payé"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,help:account_invoice_installment_plan.field_account_bank_statement_line__can_manage_installment_plan
+#: model:ir.model.fields,help:account_invoice_installment_plan.field_account_move__can_manage_installment_plan
+msgid "Technical field telling whether the installment plan wizard is available on the invoice."
+msgstr "Champ technique indiquant si l'assistant d'échéancier est disponible sur la facture."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "The amount of an installment must be strictly positive."
+msgstr "Le montant d'une échéance doit être strictement positif."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/models/account_move_installment.py:0
+msgid "The amount of the installments of %(move)s must be strictly positive."
+msgstr "Le montant des échéances de %(move)s doit être strictement positif."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "The due dates of the installments must be in ascending order."
+msgstr "Les dates d'échéance des échéances doivent être dans l'ordre croissant."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/models/account_move_installment.py:0
+msgid "The due dates of the installments of %(move)s must be in ascending order."
+msgstr "Les dates d'échéance des échéances de %(move)s doivent être dans l'ordre croissant."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "The installment plan can only be defined on a posted customer invoice that is not fully paid and has a single receivable journal item."
+msgstr "L'échéancier ne peut être défini que sur une facture client comptabilisée non soldée comportant une seule ligne de tiers (411)."
+
+#. module: account_invoice_installment_plan
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.account_invoice_installment_plan_wizard_form
+msgid "The total amount of the installments must be equal to the\n"
+"                    total amount of the invoice."
+msgstr "Le montant total des échéances doit être égal au montant total de la facture."
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "The total amount of the installments must be equal to the total amount of the invoice. Current difference: %(diff)s"
+msgstr "Le montant total des échéances doit être égal au montant total de la facture. Différence actuelle : %(diff)s"
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/models/account_move_installment.py:0
+msgid "The total amount of the installments of %(move)s must be equal to the total amount of the invoice."
+msgstr "Le montant total des échéances de %(move)s doit être égal au montant total de la facture."
+
+#. module: account_invoice_installment_plan
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.account_invoice_installment_plan_wizard_form
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan.view_move_form
+msgid "Total"
+msgstr "Total"
+
+#. module: account_invoice_installment_plan
+#: model:ir.model.fields,field_description:account_invoice_installment_plan.field_account_invoice_installment_plan_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Assistant"
+
+#. module: account_invoice_installment_plan
+#. odoo-python
+#: code:addons/account_invoice_installment_plan/models/account_move.py:0
+#: code:addons/account_invoice_installment_plan/wizards/account_invoice_installment_plan_wizard.py:0
+msgid "none"
+msgstr "aucun"
