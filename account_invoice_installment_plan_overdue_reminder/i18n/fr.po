@@ -1,0 +1,26 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* account_invoice_installment_plan_overdue_reminder
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 18:03+0000\n"
+"PO-Revision-Date: 2026-12-17 18:10+0000\n"
+"Last-Translator: Florian da Costa <florian.dacosta@akretion.com>\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: account_invoice_installment_plan_overdue_reminder
+#: model_terms:ir.ui.view,arch_db:account_invoice_installment_plan_overdue_reminder.overdue_reminder_step_form
+msgid "Amount Due"
+msgstr "Montant dû"
+
+#. module: account_invoice_installment_plan_overdue_reminder
+#: model:ir.model,name:account_invoice_installment_plan_overdue_reminder.model_overdue_reminder_step
+msgid "Overdue reminder wizard step"
+msgstr "Étape de relance client"

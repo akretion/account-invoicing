@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Akretion France (http://www.akretion.com/)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="overdue_reminder_step_form" model="ir.ui.view">
+        <field name="name">overdue.reminder.step.form.installment.plan</field>
+        <field name="model">overdue.reminder.step</field>
+        <field
+            name="inherit_id"
+            ref="account_invoice_overdue_reminder.overdue_reminder_step_form"
+        />
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='invoice_ids']/list/field[@name='amount_residual_signed']"
+                position="replace"
+            >
+                <field name="installment_amount_due" string="Amount Due" />
+            </xpath>
+        </field>
+    </record>
+
+    <template
+        id="report_overdue_reminder_document"
+        priority="99"
+        inherit_id="account_invoice_overdue_reminder.report_overdue_reminder_document"
+    >
+        <xpath expr="//span[@t-field='inv.amount_residual']" position="replace">
+            <span t-field="inv.installment_amount_due" />
+        </xpath>
+    </template>
+</odoo>
