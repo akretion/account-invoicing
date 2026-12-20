@@ -208,6 +208,13 @@ class StockInvoiceOnshipping(models.TransientModel):
                 }
                 values.update(sale_line_values_rm)
 
+        # PATCH para ao criar uma fatura de recebimento
+        # vincular a linha da fatura ao pedido de compra
+        if move.purchase_line_id:
+            values["purchase_line_id"] = move.purchase_line_id.id
+            values["purchase_order_id"] = move.purchase_line_id.order_id.id
+            values["analytic_distribution"] = move.purchase_line_id.analytic_distribution
+
         return values
 
     def _get_pickings_with_sale(self, invoice_values):
@@ -215,17 +222,20 @@ class StockInvoiceOnshipping(models.TransientModel):
 
         # Filter Picking with Sales
         picking_in_invoice_values = self.env["stock.picking"]
+        print("00000000000000000000000000000: ", invoice_values.get("invoice_line_ids"))
         for line in invoice_values.get("invoice_line_ids"):
+            print("=================: ", line)
             if line[2]:
-                if len(line[2].get("move_line_ids")[0]) == 2:
-                    # [(4, 233)],
-                    move_line_id = line[2].get("move_line_ids")[0][1]
-                else:
-                    # [(<Command.SET: 6>, 0, [51])]
-                    move_line_id = line[2].get("move_line_ids")[0][2]
+                if line[2].get("move_line_ids"):
+                    if len(line[2].get("move_line_ids")[0]) == 2:
+                        # [(4, 233)],
+                        move_line_id = line[2].get("move_line_ids")[0][1]
+                    else:
+                        # [(<Command.SET: 6>, 0, [51])]
+                        move_line_id = line[2].get("move_line_ids")[0][2]
 
-                move_line = self.env["stock.move"].browse(move_line_id)
-                picking_in_invoice_values |= move_line.mapped("picking_id")
+                    move_line = self.env["stock.move"].browse(move_line_id)
+                    picking_in_invoice_values |= move_line.mapped("picking_id")
 
         sale_pickings = pickings.filtered(
             lambda pk: pk.sale_id
